@@ -18,7 +18,7 @@ const Header = () => {
         // Fonction crash pour Sentry
         const user = undefined;
         console.log(user.name);
-      };
+    };
 
     return(
         

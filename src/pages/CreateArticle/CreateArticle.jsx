@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import api from "../../context/api";
 import Input from "../../components/Input/Input";
 import Button from "../../components/Button/Button";
@@ -52,7 +52,6 @@ const CreateArticle = () => {
                 } else {
                     setError(err.message); 
                 }
-                setError(err);
             }
             
         } finally {
@@ -79,7 +78,7 @@ const CreateArticle = () => {
                     <>
                         <h1>Une erreur est survenue</h1>
 
-                        <p>{error.message}</p>
+                        <p>{typeof error === "string" ? error : error.message}</p>
                     </>
                 ) : null}
 
